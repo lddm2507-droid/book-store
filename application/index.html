@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="vi" data-bs-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Đề kiểm tra thử TH04 CSE122 · BookHub">
+  <title>BookHub · Kiểm tra thử TH04 CSE122</title>
+  <link rel="stylesheet" href="../assets/css/course.css">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="identity" href="../index.html">
+      <img src="../assets/images/tlu-logo.png" alt="Logo Trường Đại học Thủy Lợi">
+      <span><b>CSE122</b><small>Phát triển ứng dụng Web</small></span>
+    </a>
+    <nav aria-label="Điều hướng môn học">
+      <a href="#products">Cửa hàng</a>
+      <a class="nav-cta" href="#contactSection">Kiểm tra thử · TH04</a>
+    </nav>
+  </header>
+
+  <main class="container py-4">
+    <section class="hero p-4 p-lg-5 mb-4">
+      <p class="text-uppercase small fw-semibold mb-2 opacity-75">BookHub · Đề kiểm tra thử TH04</p>
+      <h1 class="display-5 fw-bold text-white mb-2">Hiệu sách cho sinh viên CNTT</h1>
+      <p class="lead mb-3">Danh mục sách tương tác, giỏ hàng, mã giảm giá và form tư vấn chạy hoàn toàn trên trình duyệt.</p>
+      <a class="btn btn-light fw-semibold" href="#products">Khám phá sách</a>
+    </section>
+
+    <nav id="mainNav" class="navbar navbar-expand-lg bg-body rounded shadow-sm border px-3 mb-4" aria-label="Điều hướng BookHub">
+      <a class="navbar-brand fw-bold" href="#products">BookHub</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+        aria-controls="navMenu" aria-expanded="false" aria-label="Mở menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="navMenu" class="collapse navbar-collapse">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" href="#products" data-nav-link>Sản phẩm</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Danh mục
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#products" data-category-link="all">Tất cả</a></li>
+              <li><a class="dropdown-item" href="#products" data-category-link="Lập trình">Lập trình</a></li>
+              <li><a class="dropdown-item" href="#products" data-category-link="Kỹ năng">Kỹ năng</a></li>
+              <li><a class="dropdown-item" href="#products" data-category-link="Văn học">Văn học</a></li>
+              <li><a class="dropdown-item" href="#products" data-category-link="Thiết kế">Thiết kế</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+          <li class="nav-item">
+            <a class="nav-link" href="#faqSection" data-nav-link>Hỏi đáp</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contactSection" data-nav-link>Liên hệ</a>
+          </li>
+        </ul>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button id="themeToggle" type="button" class="btn btn-sm btn-outline-secondary" aria-label="Chuyển giao diện sáng tối">
+            Chế độ tối
+          </button>
+          <button id="openCartBtn" type="button" class="btn btn-sm btn-primary" data-bs-toggle="offcanvas"
+            data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+            Giỏ hàng
+            <span id="cartCount" class="badge text-bg-light ms-1 cart-pill">0</span>
+            · <span id="cartTotal">0 ₫</span>
+          </button>
+          <button id="clearCartBtn" type="button" class="btn btn-sm btn-outline-danger">Xóa giỏ</button>
+        </div>
+      </div>
+    </nav>
+
+    <section id="products" class="mb-5">
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+        <div>
+          <p class="text-primary fw-semibold small mb-1">DANH MỤC SÁCH</p>
+          <h2 class="h3 mb-1">Chọn đầu sách</h2>
+          <p id="resultCount" class="text-body-secondary small mb-0">Hiển thị 0/0 sách</p>
+        </div>
+
+        <div class="row g-2 align-items-end filter-bar">
+          <div class="col-12 col-sm-6 col-lg-auto">
+            <label class="form-label small mb-1" for="query">Tìm kiếm</label>
+            <input id="query" type="search" class="form-control form-control-sm" placeholder="Tên sách hoặc tác giả">
+          </div>
+          <div class="col-6 col-sm-3 col-lg-auto">
+            <label class="form-label small mb-1" for="category">Danh mục</label>
+            <select id="category" class="form-select form-select-sm">
+              <option value="all">Tất cả</option>
+              <option value="Lập trình">Lập trình</option>
+              <option value="Kỹ năng">Kỹ năng</option>
+              <option value="Văn học">Văn học</option>
+              <option value="Thiết kế">Thiết kế</option>
+            </select>
+          </div>
+          <div class="col-6 col-sm-3 col-lg-auto">
+            <label class="form-label small mb-1" for="sort">Sắp xếp</label>
+            <select id="sort" class="form-select form-select-sm">
+              <option value="default">Mặc định</option>
+              <option value="low">Giá tăng dần</option>
+              <option value="high">Giá giảm dần</option>
+              <option value="name-asc">Tên A–Z</option>
+            </select>
+          </div>
+          <div class="col-auto d-flex align-items-center gap-2 pb-1">
+            <div class="form-check mb-0">
+              <input id="inStockOnly" class="form-check-input" type="checkbox">
+              <label class="form-check-label small" for="inStockOnly">Còn hàng</label>
+            </div>
+            <button id="resetFilters" type="button" class="btn btn-sm btn-outline-secondary">Đặt lại</button>
+          </div>
+        </div>
+      </div>
+
+       <div id="catalog" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 mb-4">
+          <div class="col">
+            <article class="card product-card sadow-sm">
+              <span class="badge text-bg-primary position-absolute top-0 start-0 m-2">Bán chạy</span>
+              <img src="assets/book-1.svg" class="card-img-top" alt="Hình ảnh sách">
+              <div class="card-body d-flex flex-column">
+                <h6 class="card-title">Lập trình JavaScript hiện đại</h6>
+                <p class="card-text text-body-secondary mb-1">Loại : Lập trình</p>
+                <p class="card-text text-body-secondary mb-1">Tác giả: Nguyễn Minh Quân</p>
+                <strong class="card-text text-body mb-1">185.000 ₫</strong>
+                <small class="card-text text-body-secondary mb-1">Còn lại: 8</small>
+                <small class="card-text text-body-secondary mb-1">Số trang: 340</small>
+
+                <button type="button" class="btn btn-primary mt-auto" disabled>Thêm vào giỏ</button>
+              </div>
+            </article>
+          </div>
+          
+          <div class="col">
+            <article class="card product-card sadow-sm">
+              <span class="badge text-bg-primary position-absolute top-0 start-0 m-2">Mới</span>
+              <img src="assets/book-2.svg" class="card-img-top" alt="Hình ảnh sách">
+              <div class="card-body d-flex flex-column">
+                <h6 class="card-title">HTML & CSS từ gốc đến Responsive</h6>
+                <p class="card-text text-body-secondary mb-1">Loại : Lập trình</p>
+                <p class="card-text text-body-secondary mb-1">Tác giả: Trần Thu Hà</p>
+                <strong class="card-text text-body mb-1">149.000 ₫</strong>
+                <small class="card-text text-body-secondary mb-1">Còn lại: 12</small>
+                <small class="card-text text-body-secondary mb-1">Số trang: 280</small>
+
+                <button type="button" class="btn btn-primary mt-auto" disabled>Thêm vào giỏ</button>
+              </div>
+            </article>
+          </div>
+          
+          <div class="col">
+            <article class="card product-card sadow-sm">
+              <img src="assets/book-3.svg" class="card-img-top" alt="Hình ảnh sách">
+              <div class="card-body d-flex flex-column">
+                <h6 class="card-title">Tư duy phản biện trong học tập</h6>
+                <p class="card-text text-body-secondary mb-1">Loại : Kỹ năng</p>
+                <p class="card-text text-body-secondary mb-1">Tác giả: Lê Hoàng Nam</p>
+                <strong class="card-text text-body mb-1">115.000 ₫</strong>
+                <small class="card-text text-body-secondary mb-1">Còn lại: 5</small>
+                <small class="card-text text-body-secondary mb-1">Số trang: 220</small>
+
+                <button type="button" class="btn btn-primary mt-auto" disabled>Thêm vào giỏ</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="col">
+            <article class="card product-card sadow-sm">
+              <span class="badge text-bg-danger position-absolute top-0 start-0 m-2">Hết hàng</span>
+              <img src="assets/book-4.svg" class="card-img-top" alt="Hình ảnh sách">
+              <div class="card-body d-flex flex-column">
+                <h6 class="card-title">Quản lý thời gian cho sinh viên IT</h6>
+                <p class="card-text text-body-secondary mb-1">Loại : Kỹ năng</p>
+                <p class="card-text text-body-secondary mb-1">Tác giả: Phạm Gia Bảo</p>
+                <strong class="card-text text-body mb-1">95.000 ₫</strong>
+                <small class="card-text text-body-secondary mb-1">Còn lại: 0</small>
+                <small class="card-text text-body-secondary mb-1">Số trang: 196</small>
+
+                <button type="button" class="btn btn-primary mt-auto" disabled>Thêm vào giỏ</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="col">
+            <article class="card product-card sadow-sm">
+              <img src="assets/book-5.svg" class="card-img-top" alt="Hình ảnh sách">
+              <div class="card-body d-flex flex-column">
+                <h6 class="card-title">Mùa hè bên hiên nhà</h6>
+                <p class="card-text text-body-secondary mb-1">Loại : Thiết kế</p>
+                <p class="card-text text-body-secondary mb-1">Tác giả: Lê Thị Hồng Nhung</p>
+                <strong class="card-text text-body mb-1">210.000 ₫</strong>
+                <small class="card-text text-body-secondary mb-1">Còn lại: 3</small>
+                <small class="card-text text-body-secondary mb-1">Số trang: 360</small>
+
+                <button type="button" class="btn btn-primary mt-auto" disabled>Thêm vào giỏ</button>
+              </div>
+            </article>
+
+            <div class="col">
+              <article class="card product-card sadow-sm">
+                <span class ="badge text-bg-primary position-absolute top-0 start-0 m-2">Giảm giá</span>
+                <img src="assets/book-6.svg" class="card-img-top" alt="Hình ảnh sách">
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title">Những lá thư gửi tương lai</h6>
+                  <p class="card-text text-body-secondary mb-1">Loại : Văn học</p>
+                  <p class="card-text text-body-secondary mb-1">Tác giả: Vũ Anh Tuấn</p>
+                  <strong class="card-text text-body mb-1">129.000 ₫</strong>
+                  <small class="card-text text-body-secondary mb-1">Còn lại: 4</small>
+                  <small class="card-text text-body-secondary mb-1">Số trang: 312</small>
+
+                  <button type="button" class="btn btn-primary mt-auto" disabled>Thêm vào giỏ</button>
+                </div>
+              </article>
+
+              <div class="col">
+                <article class="card product-card sadow-sm">
+                  <span class ="badge text-bg-primary position-absolute top-0 start-0 m-2">Bán chạy</span>
+                  <img src="assets/book-7.svg" class="card-img-top" alt="Hình ảnh sách">
+                  <div class="card-body d-flex flex-column">
+                    <h6 class="card-title">Thiết kế UI/UX căn bản</h6>
+                    <p class="card-text text-body-secondary mb-1">Loại : Thiết kế</p>
+                    <p class="card-text text-body-secondary mb-1">Tác giả: Hoàng Thảo Vy</p>
+                    <strong class="card-text text-body mb-1">235.000 ₫</strong>
+                    <small class="card-text text-body-secondary mb-1">Còn lại: 6</small>
+                    <small class="card-text text-body-secondary mb-1">Số trang: 296</small>
+
+                    <button type="button" class="btn btn-primary mt-auto" disabled>Thêm vào giỏ</button>
+                  </div>
+                </article>
+
+                <div class="col">
+                  <article class="card product-card sadow-sm">
+                    <img src="assets/book-8.svg" class="card-img-top" alt="Hình ảnh sách">
+                    <div class="card-body d-flex flex-column">
+                      <h6 class="card-title">Hệ thống màu sắc cho Web</h6>
+                      <p class="card-text text-body-secondary mb-1">Loại : Thiết kế</p>
+                      <p class="card-text text-body-secondary mb-1">Tác giả: Bùi Đức Anh</p>
+                      <strong class="card-text text-body mb-1">165.000 ₫</strong>
+                      <small class="card-text text-body-secondary mb-1">Còn lại: 10</small>
+                      <small class="card-text text-body-secondary mb-1">Số trang: 320</small>
+
+                      <button type="button" class="btn btn-primary mt-auto" disabled>Thêm vào giỏ</button>
+                    </div>
+                  </article>
+
+        </div>
+
+      <p id="empty" class="alert alert-secondary d-none" role="status">Không tìm thấy sách phù hợp với bộ lọc hiện tại.</p>
+
+      <!-- TODO: Render danh sách cards sản phẩm động bằng JavaScript vào đây -->
+      <div id="catalog" class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3"></div>
+    </section>
+
+    <section id="faqSection" class="mb-5">
+      <div class="mb-3">
+        <p class="text-primary fw-semibold small mb-1">HỖ TRỢ</p>
+        <h2 class="h4 mb-0">Câu hỏi thường gặp</h2>
+      </div>
+      <div class="accordion" id="faqAccordion">
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1"
+              aria-expanded="true" aria-controls="faq1">
+              Chính sách phí vận chuyển và mã giảm giá như thế nào?
+            </button>
+          </h3>
+          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Phí vận chuyển mặc định là <strong>30.000 ₫</strong>. Đơn hàng có tạm tính từ <strong>500.000 ₫</strong>
+              trở lên được miễn phí vận chuyển. Bạn có thể thử các mã: <code>CSE122</code> (giảm 10%),
+              <code>FREESHIP</code> (miễn phí ship) hoặc <code>GIAM50K</code> (giảm 50.000 ₫ cho đơn từ 300.000 ₫).
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2"
+              aria-expanded="false" aria-controls="faq2">
+              Giỏ hàng có được lưu khi tải lại trang không?
+            </button>
+          </h3>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Có. Dữ liệu giỏ hàng và lựa chọn giao diện sáng/tối được lưu trong <code>localStorage</code> của trình duyệt
+              (mô phỏng frontend, không có backend).
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3"
+              aria-expanded="false" aria-controls="faq3">
+              Sách tạm hết hàng có thể đặt trước không?
+            </button>
+          </h3>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Bạn không thể thêm trực tiếp sách hết hàng vào giỏ, nhưng có thể gửi yêu cầu qua biểu mẫu Liên hệ bên dưới
+              để nhận thông báo khi sách về kho.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contactSection" class="card shadow-sm mb-4">
+      <div class="card-body p-4">
+        <p class="text-primary fw-semibold small mb-1">LIÊN HỆ</p>
+        <h2 class="h4 mb-3">Tư vấn &amp; Đặt sách</h2>
+
+        <form id="contact" class="row g-3" novalidate>
+          <div class="col-md-4">
+            <label class="form-label" for="contactName">Họ tên <span class="text-danger">*</span></label>
+            <input id="contactName" name="name" type="text" class="form-control" placeholder="Nguyễn Văn A" required>
+            <div class="invalid-feedback">Vui lòng nhập họ tên.</div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="contactEmail">Email <span class="text-danger">*</span></label>
+            <input id="contactEmail" name="email" type="email" class="form-control" placeholder="sv@tlu.edu.vn" required>
+            <div class="invalid-feedback">Vui lòng nhập email hợp lệ.</div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="contactPhone">Số điện thoại <span class="text-danger">*</span></label>
+            <input id="contactPhone" name="phone" type="tel" class="form-control" placeholder="0912345678" required>
+            <div class="invalid-feedback">Nhập SĐT Việt Nam gồm 10 chữ số, bắt đầu bằng 0.</div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label" for="contactTopic">Chủ đề <span class="text-danger">*</span></label>
+            <select id="contactTopic" name="topic" class="form-select" required>
+              <option value="">-- Chọn chủ đề --</option>
+              <option value="Tư vấn sách phù hợp">Tư vấn sách phù hợp</option>
+              <option value="Đặt sách số lượng lớn">Đặt sách số lượng lớn</option>
+              <option value="Hỏi về đơn hàng">Hỏi về đơn hàng</option>
+              <option value="Góp ý khác">Góp ý khác</option>
+            </select>
+            <div class="invalid-feedback">Vui lòng chọn một chủ đề.</div>
+          </div>
+
+          <div class="col-md-6">
+            <span class="form-label d-block">Hình thức phản hồi ưu tiên</span>
+            <div class="d-flex flex-wrap gap-3 pt-1">
+              <div class="form-check">
+                <input id="replyEmail" class="form-check-input" type="radio" name="replyMethod" value="Email" checked>
+                <label class="form-check-label" for="replyEmail">Email</label>
+              </div>
+              <div class="form-check">
+                <input id="replyPhone" class="form-check-input" type="radio" name="replyMethod" value="Điện thoại">
+                <label class="form-check-label" for="replyPhone">Điện thoại</label>
+              </div>
+              <div class="form-check">
+                <input id="replyZalo" class="form-check-input" type="radio" name="replyMethod" value="Zalo">
+                <label class="form-check-label" for="replyZalo">Zalo</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label" for="message">Nội dung <span class="text-danger">*</span></label>
+            <textarea id="message" name="message" class="form-control" rows="3" minlength="10"
+              placeholder="Nhập nội dung tối thiểu 10 ký tự..." required></textarea>
+            <div class="invalid-feedback">Nội dung phải có ít nhất 10 ký tự.</div>
+          </div>
+
+          <div class="col-12">
+            <div class="form-check">
+              <input id="agreeTerms" name="agree" class="form-check-input" type="checkbox" required>
+              <label class="form-check-label" for="agreeTerms">
+                Tôi đồng ý nhận phản hồi tư vấn (mô phỏng, không gửi dữ liệu lên máy chủ).
+              </label>
+              <div class="invalid-feedback">Bạn cần đồng ý điều khoản trước khi gửi.</div>
+            </div>
+          </div>
+
+          <div class="col-12 d-flex flex-wrap align-items-center gap-2">
+            <button type="submit" class="btn btn-primary">Gửi yêu cầu</button>
+            <button id="contactReset" type="reset" class="btn btn-outline-secondary">Làm mới</button>
+          </div>
+          <div id="formStatus" class="col-12" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="text-center py-4 text-body-secondary border-top">
+      TH04 · Đề kiểm tra thử CSE122 · BookHub · <a href="#products">Lên đầu danh mục</a>
+    </footer>
+  </main>
+
+  <!-- Modal xem chi tiết sách -->
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="detailTitle" class="modal-title fs-5">Chi tiết sách</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div id="detailBody" class="modal-body"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+          <button id="modalAddBtn" type="button" class="btn btn-primary">Thêm vào giỏ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal xác nhận xóa giỏ hàng -->
+  <div class="modal fade" id="confirmClearModal" tabindex="-1" aria-labelledby="confirmClearTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="confirmClearTitle" class="modal-title fs-5">Xác nhận xóa giỏ hàng</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body">
+          Bạn có chắc chắn muốn xóa toàn bộ sách trong giỏ hàng và mã giảm giá đang áp dụng không?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+          <button id="confirmClearBtn" type="button" class="btn btn-danger">Xác nhận xóa</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offcanvas giỏ hàng chi tiết -->
+  <div class="offcanvas offcanvas-end cart-offcanvas" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header border-bottom">
+      <h2 class="offcanvas-title fs-5" id="cartOffcanvasLabel">Giỏ hàng của bạn</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Đóng"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column gap-3">
+      <p id="cartEmpty" class="alert alert-secondary mb-0">Giỏ hàng đang trống. Hãy chọn thêm sách nhé!</p>
+      <div id="cartItems" class="d-flex flex-column gap-2 flex-grow-1 overflow-auto"></div>
+
+      <div class="border-top pt-3">
+        <label class="form-label small fw-semibold" for="couponInput">Mã giảm giá</label>
+        <div class="input-group input-group-sm mb-1">
+          <input id="couponInput" type="text" class="form-control" placeholder="VD: CSE122, FREESHIP, GIAM50K">
+          <button id="applyCouponBtn" type="button" class="btn btn-outline-primary">Áp dụng</button>
+          <button id="removeCouponBtn" type="button" class="btn btn-outline-secondary d-none">Bỏ mã</button>
+        </div>
+        <div id="couponFeedback" class="small" aria-live="polite"></div>
+      </div>
+
+      <div class="border-top pt-3 small">
+        <div class="d-flex justify-content-between mb-1">
+          <span>Tạm tính</span>
+          <span id="cartSubtotal">0 ₫</span>
+        </div>
+        <div class="d-flex justify-content-between mb-1">
+          <span>Phí vận chuyển</span>
+          <span id="cartShipping">0 ₫</span>
+        </div>
+        <div class="d-flex justify-content-between mb-2 text-success">
+          <span>Giảm giá</span>
+          <span id="cartDiscount">0 ₫</span>
+        </div>
+        <div class="d-flex justify-content-between fs-6 fw-bold border-top pt-2">
+          <span>Tổng thanh toán</span>
+          <span id="cartFinalTotal" class="text-primary">0 ₫</span>
+        </div>
+      </div>
+
+      <div class="d-grid gap-2">
+        <button id="checkoutBtn" type="button" class="btn btn-primary">Đặt hàng (mô phỏng)</button>
+        <button id="offcanvasClearBtn" type="button" class="btn btn-outline-danger btn-sm">Xóa toàn bộ giỏ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="cartToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-header">
+        <strong class="me-auto">BookHub</strong>
+        <small>Vừa xong</small>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Đóng"></button>
+      </div>
+      <div id="toastBody" class="toast-body">Đã cập nhật giỏ hàng.</div>
+    </div>
+  </div>
+
+  <script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

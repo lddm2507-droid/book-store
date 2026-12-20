@@ -1,0 +1,33 @@
+/* Khung CSS tối giản cho BookHub (khắc phục xung đột giữa course.css và Bootstrap 5.3) */
+body {
+  background-color: var(--bs-tertiary-bg);
+  color: var(--bs-body-color);
+}
+
+main .hero {
+  display: block;
+  min-height: auto;
+  background: linear-gradient(120deg, #102759, #0878f9);
+  color: #fff;
+  border-radius: 1rem;
+}
+
+#mainNav a {
+  font-size: 0.95rem;
+}
+
+.cart-pill {
+  min-width: 1.6rem;
+}
+
+.book-art {
+  height: 180px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.cart-offcanvas {
+  width: min(420px, 100vw);
+}
+
+/* TODO: Bổ sung hiệu ứng hover cho .book-card, style giá gạch ngang .old-price hoặc tùy chỉnh Dark Mode nếu muốn */
